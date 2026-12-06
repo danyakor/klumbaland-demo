@@ -1,0 +1,219 @@
+/* ============================================================
+   Tactile Icon Motion System (Hover + Press + Spring Ripple)
+   ============================================================ */
+
+/* Unified Icon Base Transitions */
+.btn svg,
+.cart-trigger svg,
+.dock-item svg,
+.icon-btn svg,
+.filter-pill svg,
+.footer-social svg,
+.phone-link svg,
+.trust-icon,
+.trust-icon svg,
+.branch-pin,
+.media-zoom-pill,
+.media-zoom-pill svg {
+  transition:
+    transform 0.36s var(--ease-spring),
+    color 0.22s ease,
+    filter 0.22s ease,
+    background 0.25s ease,
+    box-shadow 0.25s ease;
+  will-change: transform;
+}
+
+/* Expanding Glass Ripple Halo on Press */
+.icon-interactive {
+  position: relative;
+}
+
+.icon-interactive::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: inherit;
+  border: 1.5px solid rgba(212, 71, 89, 0.45);
+  opacity: 0;
+  transform: scale(0.75);
+  pointer-events: none;
+}
+
+.icon-interactive.is-icon-pop::after {
+  animation: iconRippleBurst 0.55s var(--ease-editorial) forwards;
+}
+
+.icon-interactive.is-icon-pop svg,
+.icon-interactive.is-icon-pop .trust-icon,
+.icon-interactive.is-icon-pop .brand-emblem {
+  animation: iconSpringPop 0.48s var(--ease-spring);
+}
+
+@keyframes iconSpringPop {
+  0% { transform: scale(0.84) rotate(-6deg); }
+  45% { transform: scale(1.22) rotate(5deg); }
+  75% { transform: scale(0.96) rotate(-2deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+@keyframes iconRippleBurst {
+  0% {
+    opacity: 0.78;
+    transform: scale(0.82);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.42);
+  }
+}
+
+/* Hover States (Desktop / Fine Pointer) */
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover svg {
+    transform: translateX(2px) scale(1.16) rotate(-6deg);
+  }
+
+  .cart-trigger:hover svg {
+    transform: translateY(-2px) scale(1.16) rotate(-8deg);
+  }
+
+  .phone-link:hover svg {
+    transform: rotate(16deg) scale(1.18);
+    color: var(--accent-peony);
+  }
+
+  .filter-pill:hover svg {
+    transform: scale(1.22) rotate(-10deg);
+  }
+
+  .icon-btn:hover {
+    background: rgba(255, 255, 255, 0.96);
+    border-color: rgba(212, 71, 89, 0.35);
+    box-shadow: 0 8px 18px -6px rgba(212, 71, 89, 0.25);
+  }
+
+  .icon-btn:hover svg {
+    transform: rotate(90deg) scale(1.14);
+    color: var(--accent-peony);
+  }
+
+  .footer-social:hover svg {
+    transform: translate(2px, -2px) scale(1.18);
+  }
+
+  /* Trust Card Icons */
+  .trust-card {
+    cursor: pointer;
+  }
+
+  .trust-card:hover .trust-icon {
+    transform: translateY(-4px) scale(1.12);
+    box-shadow: 0 12px 24px -8px rgba(212, 71, 89, 0.32);
+  }
+
+  .trust-card:hover .trust-icon svg {
+    transform: scale(1.14) rotate(-6deg);
+  }
+
+  .trust-card[data-icon-kind="clock"]:hover .trust-icon svg {
+    transform: rotate(35deg) scale(1.15);
+  }
+
+  .trust-card[data-icon-kind="drop"]:hover .trust-icon svg {
+    transform: translateY(-3px) scale(1.16);
+  }
+
+  /* Branch Pin Hover */
+  .branch-item:hover .branch-pin {
+    transform: translateY(-4px) scale(1.2);
+    color: var(--accent-peony);
+  }
+
+  /* Product Card Quick-View Zoom Pill */
+  .product-media:hover .media-zoom-pill {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+
+  .product-media:hover .media-zoom-pill svg {
+    transform: scale(1.15) rotate(8deg);
+  }
+}
+
+/* Active Press States (All Devices: Mouse + iOS + Android Touch) */
+.btn:active svg,
+.cart-trigger:active svg,
+.filter-pill:active svg,
+.phone-link:active svg,
+.footer-social:active svg {
+  transform: scale(0.82) rotate(6deg);
+}
+
+.icon-btn:active {
+  transform: scale(0.9);
+}
+
+.icon-btn:active svg {
+  transform: scale(0.8) rotate(45deg);
+}
+
+.dock-item:active svg {
+  transform: scale(0.82) translateY(1px);
+}
+
+.dock-item.is-active svg {
+  transform: translateY(-1px) scale(1.08);
+}
+
+.trust-card:active .trust-icon {
+  transform: scale(0.9);
+}
+
+.branch-item:active .branch-pin {
+  transform: scale(0.85);
+}
+
+/* Media Quick-View Floating Icon */
+.media-zoom-pill {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.85);
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.86);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.96);
+  box-shadow: 0 12px 28px -8px rgba(20, 38, 32, 0.28);
+  color: var(--ink-primary);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.36s var(--ease-spring);
+}
+
+.product-media:hover .media-zoom-pill {
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* Branch Pin Wrapper */
+.branch-address-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.branch-pin {
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  background: rgba(212, 71, 89, 0.1);
+  color: var(--accent-peony);
+  flex-shrink: 0;
+}

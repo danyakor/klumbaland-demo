@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#faf7f4">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>Клумбалэнд — Доставка свежих букетов в Туле 24/7</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/klumbaland-logo.svg">
+  <meta name="description" content="Крупнейшая сеть цветочных салонов в Туле: 12 филиалов, 2 круглосуточных супермаркета, доставка от 20 минут, фото букета до отправки и гарантия свежести 48 часов.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/glass.css">
+  <link rel="stylesheet" href="styles/main.css">
+  <link rel="stylesheet" href="styles/icons-motion.css">
+  <link rel="stylesheet" href="styles/responsive.css">
+</head>
+<body>
+  <div class="ambient-canvas" aria-hidden="true">
+    <div class="ambient-orb ambient-orb--rose"></div>
+    <div class="ambient-orb ambient-orb--sage"></div>
+  </div>
+
+  <!-- Floating Frosted Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-bar glass-panel crystal-frame">
+      <a href="#top" class="brand-mark icon-interactive" aria-label="Клумбалэнд — на главную">
+        <span class="brand-emblem" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 40 40" fill="none">
+            <path class="leaf-left" d="M18 32C10 31 6 24 8 17C14 17 19 23 18 32Z" fill="#6BB14B"/>
+            <path class="leaf-right" d="M22 32C30 31 34 24 32 17C26 17 21 23 22 32Z" fill="#549B39"/>
+            <path d="M20 37V24" stroke="#4D8F35" stroke-width="2.2" stroke-linecap="round"/>
+            <g class="rose-head">
+              <circle cx="20" cy="14.5" r="10.2" fill="#F25C6E"/>
+              <path d="M13 13.5C13 9.8 16.2 7 20 7C23.8 7 27 9.8 27 13.5C27 17.2 23.8 20.5 20 20.5C16.2 20.5 13 17.2 13 13.5Z" fill="#FF7C8B"/>
+              <path d="M16.2 13.5C16.2 11.4 17.9 9.8 20 9.8C22.1 9.8 23.8 11.4 23.8 13.5C23.8 15.6 22.1 17.2 20 17.2C18.3 17.2 17 16 16.8 14.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round"/>
+              <circle cx="20.2" cy="13.5" r="1.4" fill="#FFFFFF"/>
+            </g>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name" style="font-family:var(--font-sans); font-weight:700; letter-spacing:-0.03em;">клумбалэнд</span>
+          <span class="brand-sub">Тула · 12 салонов · 24/7</span>
+        </span>
+      </a>
+
+      <nav class="header-nav" aria-label="Основная навигация">
+        <a href="#catalog">Витрина букетов</a>
+        <a href="#guarantee">Гарантия 48ч</a>
+        <a href="#branches">Салоны в Туле</a>
+        <a href="#reviews">Отзывы</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#branches" class="city-chip icon-interactive" title="Ближайшие салоны Тулы">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span>Тула · открыто 24/7</span>
+        </a>
+        <a href="tel:+74872577619" class="phone-link tabular icon-interactive">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:6px;" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+          </svg>
+          <span>+7 (4872) 57-76-19</span>
+        </a>
+        <button type="button" class="cart-trigger icon-interactive" id="headerCartBtn" aria-label="Открыть корзину">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path>
+            <path d="M3 6h18"></path>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span>Корзина</span>
+          <span class="cart-badge tabular" id="headerCartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy" data-reveal>
+          <div class="hero-eyebrow">
+            <span class="glass-pill">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              Доставка по Туле 24/7 · от 20 минут
+            </span>
+            <span class="glass-pill glass-pill--emerald">Фото букета до отправки</span>
+          </div>
+
+          <h1 class="hero-title">
+            Свежие букеты в Туле <em>без лишних слов</em>
+          </h1>
+
+          <p class="hero-lead">
+            Прямые поставки с плантаций дважды в неделю, 12 салонов по всему городу и два круглосуточных цветочных супермаркета. Отправляем реальное фото готовой композиции перед выездом курьера и бережно везём в аквапаке.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="#catalog" class="btn btn-primary icon-interactive">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"></path>
+                <path d="m12 5 7 7-7 7"></path>
+              </svg>
+              <span>Выбрать букет на витрине</span>
+            </a>
+            <button type="button" class="btn btn-glass icon-interactive" id="heroExpressBtn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+              </svg>
+              <span>Экспресс за 20 минут</span>
+            </button>
+          </div>
+
+          <div class="hero-metrics glass-panel crystal-frame">
+            <div class="metric-item">
+              <span class="metric-val tabular" data-counter="13" data-suffix="+">13+</span>
+              <span class="metric-label">лет радуем Тулу цветами</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-val tabular" data-counter="12" data-suffix="">12</span>
+              <span class="metric-label">салонов (2 работают 24/7)</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-val tabular" data-counter="48" data-suffix=" ч">48 ч</span>
+              <span class="metric-label">гарантия свежести бутонов</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual" data-reveal>
+          <div class="heirloom-frame" id="heroParallaxFrame">
+            <span class="glass-pill hero-top-pill">★ 4.9 · ТОП-3 Яндекс</span>
+            <div class="heirloom-frame__inner hero-photo-wrap">
+              <img src="assets/images/white-101-roses.jpg" alt="101 белая роза Кения в авторской упаковке с изумрудной лентой" loading="eager">
+            </div>
+
+            <div class="hero-floating-card glass-panel-strong">
+              <div class="hero-floating-card__meta">
+                <div class="hero-floating-card__kicker">Выбор Тулы сегодня</div>
+                <div class="hero-floating-card__title">101 белая роза Кения</div>
+                <div class="hero-floating-card__sub">От 7 590 ₽ · предзаказ со скидкой 15%</div>
+              </div>
+              <button type="button" class="btn btn-emerald icon-interactive" id="heroQuickOrderBtn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path>
+                  <path d="M3 6h18"></path>
+                  <path d="M12 11v6"></path>
+                  <path d="M9 14h6"></path>
+                </svg>
+                <span>В корзину</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Catalog Showcase -->
+    <section class="section" id="catalog">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <div class="section-kicker">Авторская и готовая витрина</div>
+            <h2 class="section-title">Букеты, которые уже ждут курьера</h2>
+            <p class="section-desc">
+              Нажмите на любой букет, чтобы выбрать размер S/M/L, увидеть точный салон в Туле и добавить открытку с аквапаком в подарок.
+            </p>
+          </div>
+          <label class="glass-pill" style="cursor:pointer;">
+            <input type="checkbox" id="only247Toggle" style="accent-color: var(--accent-peony); width: 16px; height: 16px; margin: 0;">
+            <span>Только круглосуточные 24/7</span>
+          </label>
+        </div>
+
+        <div class="filter-strip" id="categoryFilters" role="tablist" aria-label="Категории букетов"></div>
+
+        <div class="catalog-grid" id="catalogGrid"></div>
+      </div>
+    </section>
+
+    <!-- Trust & Quality Standards -->
+    <section class="section" id="guarantee">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <div class="section-kicker">Почему нам доверяют 30 000+ клиентов</div>
+            <h2 class="section-title">Сервис, в котором не страшно дарить</h2>
+          </div>
+        </div>
+
+        <div class="bento-trust">
+          <article class="trust-card trust-card--featured crystal-frame icon-interactive" data-icon-kind="camera" data-reveal>
+            <div class="trust-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"></path>
+                <circle cx="12" cy="13" r="3"></circle>
+              </svg>
+            </div>
+            <h3>Живое фото до выезда курьера</h3>
+            <p>Вы видите именно свой букет в Telegram или WhatsApp ещё до оплаты доставки. Если захотите поменять ленту или добавить акценты — флорист поправит на месте.</p>
+          </article>
+
+          <article class="trust-card glass-panel crystal-frame icon-interactive" data-icon-kind="clock" data-reveal>
+            <div class="trust-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+            </div>
+            <h3>Экспресс от 20 минут</h3>
+            <p>Курьер выезжает не с одного склада на окраине, а из ближайшего к получателю салона из 12 точек в Туле.</p>
+          </article>
+
+          <article class="trust-card glass-panel crystal-frame icon-interactive" data-icon-kind="drop" data-reveal>
+            <div class="trust-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+              </svg>
+            </div>
+            <h3>Аквапак и Chrysal</h3>
+            <p>Перевозим цветы в воде со специальным аквапаком. К каждому заказу дарим подкормку для продления жизни в вазе и памятку по уходу.</p>
+          </article>
+
+          <article class="trust-card glass-panel crystal-frame icon-interactive" data-icon-kind="shield" data-reveal>
+            <div class="trust-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              </svg>
+            </div>
+            <h3>Гарантия 48 часов</h3>
+            <p>Прямые поставки дважды в неделю и ежедневный контроль холодильников. Если с цветами что-то не так — заменим без споров.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12 Tula Branches -->
+    <section class="section" id="branches">
+      <div class="container">
+        <div class="branches-panel glass-panel crystal-frame" data-reveal>
+          <div class="section-head" style="margin-bottom: 18px;">
+            <div>
+              <div class="section-kicker">Сеть салонов по Туле</div>
+              <h2 class="section-title">12 адресов — удобно заехать или заказать рядом</h2>
+              <p class="section-desc">Два флагманских супермаркета работают круглосуточно 24/7, чтобы вы успели поздравить даже глубокой ночью.</p>
+            </div>
+          </div>
+
+          <div class="district-tabs" id="districtFilters"></div>
+          <div class="branches-grid" id="branchesGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reviews -->
+    <section class="section" id="reviews">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <div class="section-kicker">Рейтинг 4.9 на Яндекс Картах и 2ГИС</div>
+            <h2 class="section-title">Что говорят покупатели в Туле</h2>
+          </div>
+        </div>
+
+        <div class="reviews-grid" id="reviewsGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Clean Deep Emerald Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">Клумбалэнд · Тула 24/7</h2>
+          <p style="margin: 0 0 14px; color: rgba(249, 245, 240, 0.78); max-width: 48ch;">
+            Служба круглосуточной доставки цветов и подарков:
+            <a href="tel:+74872577619" style="color: #fff; font-weight: 700; text-decoration: underline;">+7 (4872) 57-76-19</a>
+            · <a href="mailto:info@klumba71.ru" style="color: rgba(249, 245, 240, 0.9);">info@klumba71.ru</a>
+          </p>
+        </div>
+
+        <div class="footer-links">
+          <a class="footer-social icon-interactive" href="https://t.me/Klumbaland_bot" target="_blank" rel="noopener noreferrer">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m22 2-7 20-4-9-9-4Z"></path>
+              <path d="M22 2 11 13"></path>
+            </svg>
+            <span>Telegram-бот</span>
+          </a>
+          <a class="footer-social icon-interactive" href="https://wa.clck.bar/79606198454" target="_blank" rel="noopener noreferrer">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+            </svg>
+            <span>WhatsApp</span>
+          </a>
+          <a class="footer-social icon-interactive" href="https://vk.com/klumbaland" target="_blank" rel="noopener noreferrer">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M8 10c.5 3 2 5 4 5v-5"></path>
+              <path d="M12 13l4-3"></path>
+              <path d="M12 13l4 3"></path>
+            </svg>
+            <span>ВКонтакте</span>
+          </a>
+          <a class="footer-social icon-interactive" href="https://max.ru/id710516363050_bot" target="_blank" rel="noopener noreferrer">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3a9 9 0 0 0-9 9c0 4.97 4.03 9 9 9 2.2 0 4.2-.8 5.75-2.12L21 20l-.88-3.25A8.96 8.96 0 0 0 21 12a9 9 0 0 0-9-9Z"></path>
+            </svg>
+            <span>MAX-бот</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-legal">
+        <span>ИП Герасимов Никита Андреевич · ИНН 710516363050 · ОГРНИП 310715430000021 · г. Тула, ул. Н. Островского, д. 53</span>
+        <span>Редизайн-концепт витрины Клумбалэнд</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile iOS & Android Floating Glass Dock -->
+  <nav class="mobile-dock glass-panel-strong crystal-frame" aria-label="Быстрая панель">
+    <button type="button" class="dock-item is-active icon-interactive" data-scroll="#catalog">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <rect x="3" y="3" width="7" height="7" rx="2"></rect>
+        <rect x="14" y="3" width="7" height="7" rx="2"></rect>
+        <rect x="3" y="14" width="7" height="7" rx="2"></rect>
+        <rect x="14" y="14" width="7" height="7" rx="2"></rect>
+      </svg>
+      <span>Каталог</span>
+    </button>
+    <button type="button" class="dock-item icon-interactive" id="dockExpressBtn">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+      </svg>
+      <span>За 20 мин</span>
+    </button>
+    <button type="button" class="dock-item icon-interactive" data-scroll="#branches">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+        <circle cx="12" cy="10" r="3"></circle>
+      </svg>
+      <span>Салоны</span>
+    </button>
+    <button type="button" class="dock-item dock-item--cart icon-interactive" id="dockCartBtn">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path>
+        <path d="M3 6h18"></path>
+      </svg>
+      <span>Корзина</span>
+      <span class="dock-badge tabular" id="dockCartCount">0</span>
+    </button>
+  </nav>
+
+  <!-- Backdrop -->
+  <div class="sheet-backdrop" id="sheetBackdrop" aria-hidden="true"></div>
+
+  <!-- Product Quick-View & Size Configurator Modal / Bottom Sheet -->
+  <aside class="sheet-panel sheet-panel--modal" id="productModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="sheet-handle"></div>
+    <div class="sheet-header">
+      <h2 class="sheet-title" id="modalTitle">Букет</h2>
+      <button type="button" class="icon-btn icon-interactive" id="closeProductModal" aria-label="Закрыть окно">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <path d="M18 6 6 18"></path>
+          <path d="m6 6 12 12"></path>
+        </svg>
+      </button>
+    </div>
+    <div class="sheet-body" id="productModalBody"></div>
+  </aside>
+
+  <!-- Cart & Tula Delivery Calculator Drawer / Bottom Sheet -->
+  <aside class="sheet-panel sheet-panel--drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle" aria-hidden="true">
+    <div class="sheet-handle"></div>
+    <div class="sheet-header">
+      <h2 class="sheet-title" id="cartTitle">Ваш заказ</h2>
+      <button type="button" class="icon-btn icon-interactive" id="closeCartDrawer" aria-label="Закрыть корзину">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <path d="M18 6 6 18"></path>
+          <path d="m6 6 12 12"></path>
+        </svg>
+      </button>
+    </div>
+    <div class="sheet-body" id="cartBody"></div>
+    <div class="sheet-footer" id="cartFooter"></div>
+  </aside>
+
+  <!-- Glass Toast -->
+  <div class="toast glass-dark tabular" id="toast" role="status" aria-live="polite"></div>
+
+  <script defer src="js/data.js"></script>
+  <script defer src="js/motion.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>

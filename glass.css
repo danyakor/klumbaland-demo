@@ -1,0 +1,173 @@
+/* ============================================================
+   Crystal Dewdrop Frames & Liquid Botanical Glass Surfaces
+   ============================================================ */
+
+.glass-panel {
+  position: relative;
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-glass);
+}
+
+.glass-panel-strong {
+  position: relative;
+  background: var(--glass-bg-strong);
+  -webkit-backdrop-filter: var(--glass-blur-heavy);
+  backdrop-filter: var(--glass-blur-heavy);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: var(--shadow-glass);
+}
+
+.glass-dark {
+  position: relative;
+  background: var(--glass-bg-dark);
+  -webkit-backdrop-filter: var(--glass-blur-heavy);
+  backdrop-filter: var(--glass-blur-heavy);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 24px 60px -16px rgba(10, 20, 16, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  color: var(--ink-on-dark);
+}
+
+/* Beveled refractive crystal frame using CSS mask-composite */
+.crystal-frame {
+  position: relative;
+  border-radius: var(--radius-lg);
+  isolation: isolate;
+}
+
+.crystal-frame::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.95) 0%,
+    rgba(203, 176, 140, 0.55) 34%,
+    rgba(255, 255, 255, 0.25) 68%,
+    rgba(212, 71, 89, 0.35) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Double-nested heirloom glass frame (for Hero photo & Signature cards) */
+.heirloom-frame {
+  position: relative;
+  padding: 10px;
+  border-radius: var(--radius-xl);
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.72),
+    rgba(255, 255, 255, 0.28)
+  );
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  box-shadow:
+    0 28px 64px -18px rgba(20, 38, 32, 0.18),
+    inset 0 1px 1px rgba(255, 255, 255, 0.92),
+    inset 0 -1px 1px rgba(203, 176, 140, 0.24);
+}
+
+.heirloom-frame__inner {
+  position: relative;
+  border-radius: calc(var(--radius-xl) - 8px);
+  overflow: hidden;
+  border: 1px solid rgba(203, 176, 140, 0.36);
+}
+
+/* Pointer-tracking crystal sheen on cards */
+.glass-card-interactive {
+  position: relative;
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  box-shadow: var(--shadow-soft), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  transition:
+    transform var(--t-med) var(--ease-editorial),
+    box-shadow var(--t-med) var(--ease-editorial),
+    border-color var(--t-fast) ease;
+  overflow: hidden;
+}
+
+.glass-card-interactive::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    360px circle at var(--mx, 50%) var(--my, 20%),
+    rgba(255, 255, 255, 0.45),
+    transparent 62%
+  );
+  opacity: 0;
+  transition: opacity var(--t-fast) ease;
+  pointer-events: none;
+  z-index: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .glass-card-interactive:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-card-hover);
+    border-color: rgba(255, 255, 255, 0.96);
+  }
+  .glass-card-interactive:hover::after {
+    opacity: 1;
+  }
+}
+
+/* Fallback for older Android WebViews without backdrop-filter */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass-panel,
+  .glass-panel-strong,
+  .glass-card-interactive,
+  .heirloom-frame {
+    background: rgba(255, 255, 255, 0.95);
+  }
+  .glass-dark {
+    background: rgba(20, 38, 32, 0.96);
+  }
+}
+
+/* Pill Badges with Glass Sheen */
+.glass-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.78);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  backdrop-filter: blur(14px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow: 0 8px 20px -8px rgba(20, 38, 32, 0.14);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--ink-primary);
+}
+
+.glass-pill--accent {
+  background: rgba(212, 71, 89, 0.9);
+  border-color: rgba(255, 255, 255, 0.35);
+  color: #fff;
+}
+
+.glass-pill--emerald {
+  background: rgba(20, 38, 32, 0.84);
+  border-color: rgba(255, 255, 255, 0.22);
+  color: #faf7f4;
+}

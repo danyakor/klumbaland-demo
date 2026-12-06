@@ -1,0 +1,75 @@
+:root {
+  /* Palette: Botanical Editorial Glass */
+  --bg-alabaster: #faf7f4;
+  --bg-ivory: #f3ede6;
+  --bg-sage-wash: #eef3ef;
+  --bg-deep: #142620;
+  --bg-deep-soft: #1d352d;
+
+  --ink-primary: #17231e;
+  --ink-secondary: #4e5d56;
+  --ink-muted: #7b8882;
+  --ink-on-dark: #f9f5f0;
+
+  --accent-peony: #d44759;
+  --accent-peony-hover: #bc3647;
+  --accent-peony-soft: rgba(212, 71, 89, 0.12);
+  --accent-emerald: #1b4332;
+  --accent-champagne: #cbb08c;
+  --accent-gold-glow: rgba(203, 176, 140, 0.42);
+
+  /* Glassmorphism Surfaces */
+  --glass-bg: rgba(255, 255, 255, 0.62);
+  --glass-bg-strong: rgba(255, 255, 255, 0.82);
+  --glass-bg-tinted: rgba(247, 242, 237, 0.72);
+  --glass-bg-dark: rgba(20, 38, 32, 0.78);
+  --glass-border: rgba(255, 255, 255, 0.72);
+  --glass-border-subtle: rgba(23, 35, 30, 0.08);
+  --glass-specular: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.88) 0%,
+    rgba(255, 255, 255, 0.22) 42%,
+    rgba(203, 176, 140, 0.28) 100%
+  );
+  --glass-blur: blur(22px) saturate(165%);
+  --glass-blur-heavy: blur(30px) saturate(180%);
+
+  /* Shadows */
+  --shadow-soft: 0 12px 34px -10px rgba(20, 38, 32, 0.08);
+  --shadow-glass:
+    0 20px 50px -15px rgba(20, 38, 32, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  --shadow-card-hover:
+    0 26px 56px -14px rgba(20, 38, 32, 0.16),
+    0 0 0 1px rgba(212, 71, 89, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  --shadow-floating: 0 16px 40px -8px rgba(17, 31, 26, 0.24);
+
+  /* Typography */
+  --font-display: 'Cormorant Garamond', 'Georgia', serif;
+  --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, sans-serif;
+
+  /* Radii */
+  --radius-xs: 10px;
+  --radius-sm: 14px;
+  --radius-md: 20px;
+  --radius-lg: 28px;
+  --radius-xl: 36px;
+  --radius-pill: 999px;
+
+  /* Spacing & Layout */
+  --container-max: 1320px;
+  --header-height: 76px;
+  --mobile-dock-height: 74px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+
+  /* Motion Curves */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --t-fast: 220ms;
+  --t-med: 420ms;
+  --t-slow: 720ms;
+}
