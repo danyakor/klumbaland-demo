@@ -129,8 +129,8 @@
                 </svg>
               </span>
               <div class="product-branch-bar">
-                <span>${item.branch}</span>
-                <span>${item.deliveryMinutes}</span>
+                <span class="product-branch-bar__name">${item.branch}</span>
+                <span class="product-branch-bar__time">${item.deliveryMinutes}</span>
               </div>
             </div>
             <div class="product-body">
@@ -269,43 +269,41 @@
       const currentPrice = getPriceForIndex(selectedSizeIndex);
 
       els.productModalBody.innerHTML = `
-        <div style="display:grid; gap:18px;">
-          <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:18px; align-items:start;">
-            <div class="heirloom-frame__inner" style="aspect-ratio:4/5;">
-              <img src="${product.image}" alt="${product.title}" style="width:100%; height:100%; object-fit:cover;">
+        <div class="modal-product-grid">
+          <div class="heirloom-frame__inner modal-product-photo">
+            <img src="${product.image}" alt="${product.title}">
+          </div>
+          <div style="display:flex; flex-direction:column; gap:14px;">
+            <div style="display:flex; flex-wrap:wrap; gap:6px;">
+              <span class="glass-pill">${product.deliveryMinutes}</span>
+              <span class="glass-pill">${product.branch}</span>
             </div>
-            <div style="display:flex; flex-direction:column; gap:14px;">
-              <div style="display:flex; flex-wrap:wrap; gap:6px;">
-                <span class="glass-pill">${product.deliveryMinutes}</span>
-                <span class="glass-pill">${product.branch}</span>
+            <p style="margin:0; font-size:14px; color:var(--ink-secondary);">${product.subtitle}</p>
+            <div>
+              <div style="font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--ink-muted); margin-bottom:8px;">
+                Выберите формат букета
               </div>
-              <p style="margin:0; font-size:14px; color:var(--ink-secondary);">${product.subtitle}</p>
+              <div style="display:flex; flex-wrap:wrap; gap:8px;" id="modalSizeButtons">
+                ${product.sizes
+                  .map(
+                    (s, idx) => `
+                      <button type="button" class="filter-pill ${idx === selectedSizeIndex ? 'is-active' : ''}" data-size-idx="${idx}">
+                        ${s.label}
+                      </button>
+                    `
+                  )
+                  .join('')}
+              </div>
+            </div>
+            <div class="glass-panel" style="padding:12px 14px; border-radius:16px; font-size:13px;">
+              <strong>В комплекте бесплатно:</strong> фото готового букета в мессенджер перед выездом курьера, аквапак для дороги и подкормка Chrysal.
+            </div>
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:6px; flex-wrap:wrap;">
               <div>
-                <div style="font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--ink-muted); margin-bottom:8px;">
-                  Выберите формат букета
-                </div>
-                <div style="display:flex; flex-wrap:wrap; gap:8px;" id="modalSizeButtons">
-                  ${product.sizes
-                    .map(
-                      (s, idx) => `
-                        <button type="button" class="filter-pill ${idx === selectedSizeIndex ? 'is-active' : ''}" data-size-idx="${idx}">
-                          ${s.label}
-                        </button>
-                      `
-                    )
-                    .join('')}
-                </div>
+                <div style="font-size:12px; color:var(--ink-muted);">Стоимость</div>
+                <div class="tabular" style="font-size:26px; font-weight:800; white-space:nowrap;">${formatPrice(currentPrice)}</div>
               </div>
-              <div class="glass-panel" style="padding:12px 14px; border-radius:16px; font-size:13px;">
-                <strong>В комплекте бесплатно:</strong> фото готового букета в мессенджер перед выездом курьера, аквапак для дороги и подкормка Chrysal.
-              </div>
-              <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:6px; flex-wrap:wrap;">
-                <div>
-                  <div style="font-size:12px; color:var(--ink-muted);">Стоимость</div>
-                  <div class="tabular" style="font-size:26px; font-weight:800; white-space:nowrap;">${formatPrice(currentPrice)}</div>
-                </div>
-                <button type="button" class="btn btn-primary" id="modalAddBtn" style="white-space:nowrap; flex-shrink:0;">Добавить в корзину</button>
-              </div>
+              <button type="button" class="btn btn-primary icon-interactive" id="modalAddBtn" style="white-space:nowrap; flex-shrink:0;">Добавить в корзину</button>
             </div>
           </div>
         </div>
@@ -425,11 +423,11 @@
               const checked = state.selectedUpsells.includes(u.id);
               return `
                 <label class="glass-panel" style="display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 12px; border-radius:14px; cursor:pointer; font-size:13px;">
-                  <span style="display:flex; align-items:center; gap:8px;">
-                    <input type="checkbox" data-upsell="${u.id}" ${checked ? 'checked' : ''} style="accent-color:var(--accent-peony); width:16px; height:16px;">
+                  <span style="display:flex; align-items:center; gap:8px; min-width:0;">
+                    <input type="checkbox" data-upsell="${u.id}" ${checked ? 'checked' : ''} style="accent-color:var(--accent-peony); width:16px; height:16px; flex-shrink:0;">
                     <span>${u.title}</span>
                   </span>
-                  <strong class="tabular" style="color:${u.price === 0 ? '#177843' : 'var(--ink-primary)'};">${u.note}</strong>
+                  <strong class="tabular" style="flex-shrink:0; white-space:nowrap; color:${u.price === 0 ? '#177843' : 'var(--ink-primary)'};">${u.note}</strong>
                 </label>
               `;
             })
@@ -448,14 +446,14 @@
               const fee = totals.subtotal < 2000 ? d.smallOrderPrice : d.price;
               return `
                 <label class="glass-panel" style="display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 12px; border-radius:14px; cursor:pointer; border-color:${active ? 'var(--accent-peony)' : 'rgba(255,255,255,0.72)'};">
-                  <span style="display:flex; align-items:flex-start; gap:8px;">
-                    <input type="radio" name="deliveryOpt" value="${d.id}" ${active ? 'checked' : ''} style="accent-color:var(--accent-peony); margin-top:3px;">
-                    <span>
+                  <span style="display:flex; align-items:flex-start; gap:8px; min-width:0;">
+                    <input type="radio" name="deliveryOpt" value="${d.id}" ${active ? 'checked' : ''} style="accent-color:var(--accent-peony); margin-top:3px; flex-shrink:0;">
+                    <span style="min-width:0;">
                       <strong style="display:block; font-size:13px;">${d.title}</strong>
                       <span style="font-size:12px; color:var(--ink-secondary);">${d.desc}</span>
                     </span>
                   </span>
-                  <strong class="tabular" style="font-size:13px; white-space:nowrap;">${fee === 0 ? '0 ₽' : formatPrice(fee)}</strong>
+                  <strong class="tabular" style="font-size:13px; white-space:nowrap; flex-shrink:0;">${fee === 0 ? '0 ₽' : formatPrice(fee)}</strong>
                 </label>
               `;
             })

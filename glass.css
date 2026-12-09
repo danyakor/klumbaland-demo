@@ -63,8 +63,8 @@
 /* Double-nested heirloom glass frame (for Hero photo & Signature cards) */
 .heirloom-frame {
   position: relative;
-  padding: 10px;
-  border-radius: var(--radius-xl);
+  padding: 8px;
+  border-radius: 26px;
   background: linear-gradient(
     145deg,
     rgba(255, 255, 255, 0.72),
@@ -81,7 +81,7 @@
 
 .heirloom-frame__inner {
   position: relative;
-  border-radius: calc(var(--radius-xl) - 8px);
+  border-radius: 19px;
   overflow: hidden;
   border: 1px solid rgba(203, 176, 140, 0.36);
 }
@@ -147,15 +147,18 @@
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  padding: 7px 14px;
+  padding: 6px 12px;
   border-radius: var(--radius-pill);
   background: rgba(255, 255, 255, 0.78);
   -webkit-backdrop-filter: blur(14px) saturate(150%);
   backdrop-filter: blur(14px) saturate(150%);
-  border: 1px solid rgba(255, 255, 255, 0.92);
-  box-shadow: 0 8px 20px -8px rgba(20, 38, 32, 0.14);
+  border: 1px solid rgba(203, 176, 140, 0.34);
+  box-shadow:
+    0 6px 16px -8px rgba(20, 38, 32, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
   font-size: 12px;
   font-weight: 600;
+  line-height: 1.25;
   letter-spacing: 0.01em;
   color: var(--ink-primary);
 }
@@ -168,6 +171,9 @@
 
 .glass-pill--emerald {
   background: rgba(20, 38, 32, 0.84);
-  border-color: rgba(255, 255, 255, 0.22);
+  border-color: rgba(255, 255, 255, 0.18);
+  box-shadow:
+    0 8px 18px -8px rgba(20, 38, 32, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
   color: #faf7f4;
 }
