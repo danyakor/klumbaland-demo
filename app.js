@@ -5,8 +5,9 @@
   if (!DATA) return;
 
   const state = {
-    category: 'all',
+    category: 'hits',
     only247: false,
+    visibleLimit: 12,
     district: 'Все районы',
     cart: [],
     selectedUpsells: ['card', 'aquapack'],
@@ -17,6 +18,7 @@
   const els = {
     categoryFilters: document.getElementById('categoryFilters'),
     catalogGrid: document.getElementById('catalogGrid'),
+    catalogMoreWrap: document.getElementById('catalogMoreWrap'),
     only247Toggle: document.getElementById('only247Toggle'),
     districtFilters: document.getElementById('districtFilters'),
     branchesGrid: document.getElementById('branchesGrid'),
@@ -53,18 +55,36 @@
 
   const CAT_ICONS = {
     all: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg>',
+    hits: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>',
     express: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>',
     roses: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22v-9"></path><path d="M12 13a5 5 0 0 0 5-5c0-2-1.5-4-5-6-3.5 2-5 4-5 6a5 5 0 0 0 5 5Z"></path></svg>',
-    hydrangeas: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="9" r="3"></circle><circle cx="8" cy="13" r="3"></circle><circle cx="16" cy="13" r="3"></circle><path d="M12 16v6"></path></svg>',
     '101': '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"></path></svg>',
-    sets: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 12 20 22 4 22 4 12"></polyline><rect x="2" y="7" width="20" height="5"></rect><path d="M12 22V7"></path></svg>'
+    hydrangeas: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="9" r="3"></circle><circle cx="8" cy="13" r="3"></circle><circle cx="16" cy="13" r="3"></circle><path d="M12 16v6"></path></svg>',
+    mono: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v4"></path><path d="M12 18v4"></path><path d="m4.93 4.93 2.83 2.83"></path><path d="m16.24 16.24 2.83 2.83"></path></svg>',
+    winter: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v20"></path><path d="m4.93 7 14.14 10"></path><path d="m19.07 7-14.14 10"></path></svg>',
+    compositions: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 10h16l-1.5 9h-13L4 10Z"></path><path d="M8 10a4 4 0 0 1 8 0"></path></svg>',
+    plants: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 20h10"></path><path d="M10 20c5.5-2.5.8-6.4 3-10"></path><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"></path><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"></path></svg>',
+    wedding: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="14" r="5"></circle><circle cx="15" cy="14" r="5"></circle></svg>',
+    balloons: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 12 20 22 4 22 4 12"></polyline><rect x="2" y="7" width="20" height="5"></rect><path d="M12 22V7"></path></svg>'
   };
+
+  function getFilteredProducts(categoryOverride) {
+    const cat = categoryOverride !== undefined ? categoryOverride : state.category;
+    return DATA.products.filter((p) => {
+      if (state.only247 && !p.is247) return false;
+      if (cat === 'all') return true;
+      return p.category === cat || (Array.isArray(p.tags) && p.tags.includes(cat));
+    });
+  }
 
   function renderCategoryFilters() {
     els.categoryFilters.innerHTML = DATA.categories
       .map((cat) => {
         const active = state.category === cat.id ? 'is-active' : '';
-        const tag = cat.badge ? `<span class="filter-pill__tag">${cat.badge}</span>` : '';
+        const count = getFilteredProducts(cat.id).length;
+        const tag = cat.badge
+          ? `<span class="filter-pill__tag">${cat.badge}</span>`
+          : `<span class="filter-pill__count tabular">${count}</span>`;
         const icon = CAT_ICONS[cat.id] || '';
         return `
           <button type="button" class="filter-pill icon-interactive ${active}" data-cat="${cat.id}" role="tab" aria-selected="${state.category === cat.id}">
@@ -73,15 +93,6 @@
         `;
       })
       .join('');
-  }
-
-  function getFilteredProducts() {
-    return DATA.products.filter((p) => {
-      if (state.only247 && !p.is247) return false;
-      if (state.category === 'all') return true;
-      if (state.category === 'express') return p.tags.includes('express');
-      return p.category === state.category;
-    });
   }
 
   function renderCatalog() {
@@ -93,11 +104,13 @@
           <button type="button" class="btn btn-emerald" id="resetCatalogFilters">Показать всю коллекцию</button>
         </div>
       `;
+      if (els.catalogMoreWrap) els.catalogMoreWrap.innerHTML = '';
       const resetBtn = document.getElementById('resetCatalogFilters');
       if (resetBtn) {
         resetBtn.addEventListener('click', () => {
           state.category = 'all';
           state.only247 = false;
+          state.visibleLimit = 12;
           els.only247Toggle.checked = false;
           renderCategoryFilters();
           renderCatalog();
@@ -106,14 +119,24 @@
       return;
     }
 
-    els.catalogGrid.innerHTML = items
+    const visibleItems = items.slice(0, state.visibleLimit);
+
+    els.catalogGrid.innerHTML = visibleItems
       .map((item) => {
         const inCart = state.cart.find((c) => c.productId === item.id);
         const oldHtml = item.oldPrice ? `<span class="price-old tabular">${formatPrice(item.oldPrice)}</span>` : '';
+        const containCls = item.isContain ? 'product-media--contain' : '';
         return `
           <article class="product-card glass-card-interactive crystal-frame" data-reveal>
-            <div class="product-media" data-open-product="${item.id}">
-              <img src="${item.image}" alt="${item.title}" loading="lazy">
+            <div class="product-media ${containCls}" data-open-product="${item.id}">
+              <img
+                src="${item.image}"
+                data-fallback="${item.fallbackImage}"
+                referrerpolicy="no-referrer"
+                onerror="if(!this.dataset.fbDone){this.dataset.fbDone='1';this.src=this.dataset.fallback;}"
+                alt="${item.title}"
+                loading="lazy"
+              >
               <div class="product-badges">
                 <span class="badge-glass">${item.badge}</span>
                 <span class="badge-glass ${item.is247 ? 'badge-glass--dark' : ''}">
@@ -153,6 +176,29 @@
         `;
       })
       .join('');
+
+    if (els.catalogMoreWrap) {
+      if (items.length > state.visibleLimit) {
+        const nextBatch = Math.min(12, items.length - visibleItems.length);
+        els.catalogMoreWrap.innerHTML = `
+          <div class="catalog-counter tabular">Показано ${visibleItems.length} из ${items.length}</div>
+          <button type="button" class="btn btn-glass icon-interactive" id="loadMoreBtn">
+            Показать ещё (+${nextBatch})
+          </button>
+        `;
+        const loadMoreBtn = document.getElementById('loadMoreBtn');
+        if (loadMoreBtn) {
+          loadMoreBtn.addEventListener('click', () => {
+            state.visibleLimit += 12;
+            renderCatalog();
+          });
+        }
+      } else {
+        els.catalogMoreWrap.innerHTML = items.length > 6
+          ? `<div class="catalog-counter tabular">Показаны все ${items.length} позиций раздела</div>`
+          : '';
+      }
+    }
 
     if (window.KLUMBA_MOTION) {
       window.KLUMBA_MOTION.refreshCards();
@@ -231,6 +277,7 @@
         sizeLabel: chosenSize,
         price: unitPrice,
         image: product.image,
+        fallbackImage: product.fallbackImage,
         branch: product.branch,
         qty: 1
       });
@@ -268,10 +315,17 @@
       const currentSize = product.sizes[selectedSizeIndex];
       const currentPrice = getPriceForIndex(selectedSizeIndex);
 
+      const containCls = product.isContain ? 'product-media--contain' : '';
       els.productModalBody.innerHTML = `
         <div class="modal-product-grid">
-          <div class="heirloom-frame__inner modal-product-photo">
-            <img src="${product.image}" alt="${product.title}">
+          <div class="heirloom-frame__inner modal-product-photo ${containCls}">
+            <img
+              src="${product.image}"
+              data-fallback="${product.fallbackImage}"
+              referrerpolicy="no-referrer"
+              onerror="if(!this.dataset.fbDone){this.dataset.fbDone='1';this.src=this.dataset.fallback;}"
+              alt="${product.title}"
+            >
           </div>
           <div style="display:flex; flex-direction:column; gap:14px;">
             <div style="display:flex; flex-wrap:wrap; gap:6px;">
@@ -396,7 +450,14 @@
           .map(
             (item) => `
               <div class="cart-row">
-                <img class="cart-thumb" src="${item.image}" alt="${item.title}">
+                <img
+                  class="cart-thumb"
+                  src="${item.image}"
+                  data-fallback="${item.fallbackImage || item.image}"
+                  referrerpolicy="no-referrer"
+                  onerror="if(!this.dataset.fbDone){this.dataset.fbDone='1';this.src=this.dataset.fallback;}"
+                  alt="${item.title}"
+                >
                 <div style="min-width:0;">
                   <div style="font-weight:700; font-size:14px; line-height:1.25;">${item.title}</div>
                   <div style="font-size:12px; color:var(--ink-secondary); margin:2px 0 4px;">${item.sizeLabel} · ${item.branch}</div>
@@ -534,6 +595,7 @@
 
   function activateExpressFilter() {
     state.category = 'express';
+    state.visibleLimit = 12;
     renderCategoryFilters();
     renderCatalog();
     const catSec = document.getElementById('catalog');
@@ -545,12 +607,15 @@
       const btn = e.target.closest('[data-cat]');
       if (!btn) return;
       state.category = btn.dataset.cat;
+      state.visibleLimit = 12;
       renderCategoryFilters();
       renderCatalog();
     });
 
     els.only247Toggle.addEventListener('change', () => {
       state.only247 = els.only247Toggle.checked;
+      state.visibleLimit = 12;
+      renderCategoryFilters();
       renderCatalog();
     });
 
@@ -580,7 +645,7 @@
     els.sheetBackdrop.addEventListener('click', closeAllSheets);
 
     els.heroQuickOrderBtn.addEventListener('click', () => {
-      addToCart('kenya-101-white', '101 роза · 40 см', 7590);
+      addToCart('love-sky', 'M · Как на фото', 5390);
       openCartDrawer();
     });
 
